@@ -1,51 +1,49 @@
-# 🤖 EvolveAI - Интеллектуальный Telegram Бот
+# 🤖 EvolveAI - Conversational AI Telegram Bot
 
-> Продвинутый conversational AI бот с системой эволюционирующих отношений, долговременной памятью и премиум подпиской
+> A conversational AI bot with an evolving relationship system, long-term memory and a premium subscription
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.116+-green.svg)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## 📋 Содержание
+## 📋 Contents
 
-- [О проекте](#-о-проекте)
-- [Архитектура](#-архитектура)
-- [Основные возможности](#-основные-возможности)
-- [Технологический стек](#-технологический-стек)
-- [Быстрый старт](#-быстрый-старт)
-- [Конфигурация](#-конфигурация)
-- [Документация API](#-документация-api)
-- [Безопасность](#-безопасность)
-- [Масштабируемость](#-масштабируемость)
-- [Мониторинг и аналитика](#-мониторинг-и-аналитика)
-- [Разработка](#-разработка)
-- [Устранение неполадок](#-устранение-неполадок)
-- [Лицензия](#-лицензия)
-
----
-
-## 🎯 О проекте
-
-**EvolveAI** - это enterprise-grade conversational AI система, построенная на базе Google Gemini AI, которая предоставляет персонализированный опыт общения с пользователями через Telegram бота.
-
-### Ключевые особенности:
-
-- 🧠 **Эволюционирующие отношения** - система уровней отношений от "Незнакомец" до "Intimate"
-- 💾 **Долговременная память** - сохранение и категоризация фактов о пользователе
-- 🔊 **Голосовые сообщения** - генерация реалистичных голосовых ответов (TTS)
-- 💳 **Премиум подписка** - система монетизации с расширенными возможностями
-- 📊 **Продвинутая аналитика** - детальная статистика использования и поведения пользователей
-- 🔐 **Enterprise безопасность** - шифрование данных, JWT аутентификация, rate limiting
-- 📈 **Горизонтальное масштабирование** - готовность к высоким нагрузкам
+- [About](#-about)
+- [Architecture](#-architecture)
+- [Features](#-features)
+- [Tech stack](#-tech-stack)
+- [Quick start](#-quick-start)
+- [Configuration](#-configuration)
+- [API documentation](#-api-documentation)
+- [Security](#-security)
+- [Scalability](#-scalability)
+- [Monitoring and analytics](#-monitoring-and-analytics)
+- [Development](#-development)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
-## 🏗 Архитектура
+## 🎯 About
 
-Проект построен на микросервисной архитектуре с использованием Docker:
+**EvolveAI** is a production-oriented conversational AI system built on Google Gemini that gives users a personalized conversation experience through a Telegram bot.
+
+### Key features:
+
+- 🧠 **Evolving relationships** - relationship levels from "Stranger" to "Intimate"
+- 💾 **Long-term memory** - stores and categorizes facts about the user
+- 🔊 **Voice messages** - realistic voice replies (TTS)
+- 💳 **Premium subscription** - monetization with extended features
+- 📊 **Analytics** - detailed usage and user behavior statistics
+- 🔐 **Security** - data encryption, JWT authentication, rate limiting
+- 📈 **Horizontal scaling** - ready for high load
+
+---
+
+## 🏗 Architecture
+
+The project uses a microservice architecture with Docker:
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -77,167 +75,167 @@
 └──────────────────────────────────────┘
 ```
 
-### Основные компоненты:
+### Main components:
 
 #### 1. **Bot Service** (`bot/`)
-- Telegram Bot на базе aiogram 3.x
-- Асинхронная обработка сообщений
-- Интеграция с payment API
-- Обработчики команд и колбэков
+- Telegram bot built on aiogram 3.x
+- Asynchronous message processing
+- Payment API integration
+- Command and callback handlers
 
 #### 2. **API Service** (`main.py` + `server/`)
-- FastAPI REST API с OpenAPI документацией
-- JWT аутентификация
+- FastAPI REST API with OpenAPI documentation
+- JWT authentication
 - Rate limiting (SlowAPI)
-- Prometheus метрики
+- Prometheus metrics
 - Health checks (liveness/readiness)
 
 #### 3. **Database Layer** (`server/database.py` + `server/models.py`)
-- PostgreSQL с asyncpg
+- PostgreSQL with asyncpg
 - SQLAlchemy ORM
-- Alembic миграции
-- Шифрование чувствительных данных
+- Alembic migrations
+- Encryption of sensitive data
 
 #### 4. **AI Engine** (`server/ai.py`)
 - Google Gemini integration
 - Context management
 - Image analysis support
-- Circuit Breaker паттерн
+- Circuit breaker pattern
 
 #### 5. **Utils** (`utils/`)
-- **Circuit Breaker** - защита от каскадных сбоев
-- **Cache** - Redis кэширование с fallback
-- **Encryption** - шифрование данных (Fernet)
-- **DB Monitoring** - отслеживание slow queries
+- **Circuit Breaker** - protection against cascading failures
+- **Cache** - Redis caching with fallback
+- **Encryption** - data encryption (Fernet)
+- **DB Monitoring** - slow query tracking
 
 ---
 
-## ✨ Основные возможности
+## ✨ Features
 
-### Для пользователей:
+### For users:
 
-| Функция | Free | Premium |
+| Feature | Free | Premium |
 |---------|------|---------|
-| Текстовые сообщения | 50/день | Безлимит |
-| История диалога | 10 сообщений | Полная |
-| Голосовые ответы | ❌ | ✅ |
-| Анализ изображений | ❌ | ✅ |
-| Долговременная память | Базовая | Расширенная |
-| Приоритетная обработка | ❌ | ✅ |
+| Text messages | 50/day | Unlimited |
+| Conversation history | 10 messages | Full |
+| Voice replies | ❌ | ✅ |
+| Image analysis | ❌ | ✅ |
+| Long-term memory | Basic | Extended |
+| Priority processing | ❌ | ✅ |
 
-### Система отношений:
+### Relationship system:
 
-1. **Незнакомец** (0-99 очков) - первое знакомство
-2. **Знакомый** (100-299) - налаживание контакта
-3. **Друг** (300-599) - доверительное общение
-4. **Близкий друг** (600-999) - глубокая связь
-5. **Intimate** (1000+) - максимальная близость
+1. **Stranger** (0-99 points) - first meeting
+2. **Acquaintance** (100-299) - getting to know each other
+3. **Friend** (300-599) - trusting conversation
+4. **Close friend** (600-999) - deep connection
+5. **Intimate** (1000+) - maximum closeness
 
-### AI Capabilities:
+### AI capabilities:
 
-- 🧩 **Контекстное общение** - учет истории до 10+ сообщений
-- 📝 **Суммаризация** - автоматическое создание сводок диалога
-- 🎭 **Адаптивная личность** - изменение тона в зависимости от уровня отношений
-- 🖼️ **Мультимодальность** - анализ изображений и текста
-- 🗣️ **TTS генерация** - реалистичные голосовые сообщения
-- 🧠 **Память фактов** - сохранение и вызов информации о пользователе
+- 🧩 **Contextual conversation** - takes 10+ previous messages into account
+- 📝 **Summarization** - automatic conversation summaries
+- 🎭 **Adaptive personality** - tone changes with the relationship level
+- 🖼️ **Multimodality** - image and text analysis
+- 🗣️ **TTS generation** - realistic voice messages
+- 🧠 **Fact memory** - stores and recalls information about the user
 
 ---
 
-## 🛠 Технологический стек
+## 🛠 Tech stack
 
 ### Backend:
-- **Python 3.11+** - основной язык
+- **Python 3.11+** - main language
 - **FastAPI 0.116** - REST API framework
-- **aiogram 3.21** - Telegram Bot framework
+- **aiogram 3.21** - Telegram bot framework
 - **SQLAlchemy 2.0** - ORM
-- **asyncpg** - асинхронный PostgreSQL драйвер
+- **asyncpg** - asynchronous PostgreSQL driver
 - **Alembic** - database migrations
 
 ### AI & ML:
-- **Google Gemini API** - LLM для генерации текста
-- **Gemini Vision** - анализ изображений
+- **Google Gemini API** - LLM for text generation
+- **Gemini Vision** - image analysis
 - **Gemini TTS** - text-to-speech
 
 ### Infrastructure:
 - **PostgreSQL 15.7** - primary database
-- **Redis 7.2** - кэширование и circuit breaker
-- **Docker & Docker Compose** - контейнеризация
-- **Gunicorn + Uvicorn** - ASGI сервер
+- **Redis 7.2** - caching and circuit breaker
+- **Docker & Docker Compose** - containerization
+- **Gunicorn + Uvicorn** - ASGI server
 
-### Monitoring & Observability:
-- **Prometheus** - метрики
+### Monitoring & observability:
+- **Prometheus** - metrics
 - **starlette-prometheus** - FastAPI middleware
-- **Custom DB monitoring** - отслеживание slow queries
+- **Custom DB monitoring** - slow query tracking
 - **Health checks** - liveness/readiness probes
 
 ### Security:
-- **python-jose** - JWT токены
-- **passlib + bcrypt** - хэширование паролей
-- **cryptography** - шифрование данных (Fernet)
+- **python-jose** - JWT tokens
+- **passlib + bcrypt** - password hashing
+- **cryptography** - data encryption (Fernet)
 - **SlowAPI** - rate limiting
 
 ---
 
-## 🚀 Быстрый старт
+## 🚀 Quick start
 
-### Предварительные требования:
+### Requirements:
 
 - Docker 20.10+
 - Docker Compose 2.0+
 - Git
 
-### Установка:
+### Installation:
 
 ```bash
-# 1. Клонирование репозитория
-git clone https://github.com/yourusername/evolveai.git
-cd evolveai
+# 1. Clone the repository
+git clone https://github.com/AlexandrLm/Malter.git
+cd Malter
 
-# 2. Создание .env файла
+# 2. Create the .env file
 cp .env.example .env
 
-# 3. Настройка переменных окружения (ОБЯЗАТЕЛЬНО!)
-nano .env  # Редактируйте файл
+# 3. Set the environment variables (REQUIRED!)
+nano .env  # edit the file
 
-# Минимально необходимые переменные:
-# - TELEGRAM_BOT_TOKEN (от @BotFather)
-# - GOOGLE_API_KEY (от Google AI Studio)
-# - POSTGRES_PASSWORD (безопасный пароль)
-# - JWT_SECRET (генерация: openssl rand -hex 32)
-# - ENCRYPTION_KEY (генерация: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+# Minimum required variables:
+# - TELEGRAM_BOT_TOKEN (from @BotFather)
+# - GOOGLE_API_KEY (from Google AI Studio)
+# - POSTGRES_PASSWORD (a secure password)
+# - JWT_SECRET (generate with: openssl rand -hex 32)
+# - ENCRYPTION_KEY (generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
 
-# 4. Запуск всех сервисов
+# 4. Start all services
 docker-compose up -d
 
-# 5. Проверка статуса
+# 5. Check the status
 docker-compose ps
 docker-compose logs -f
 ```
 
-### Проверка работоспособности:
+### Health checks:
 
 ```bash
-# Health check API
+# API health check
 curl http://localhost:8000/health
 
-# Ready check (проверка всех зависимостей)
+# Readiness check (checks all dependencies)
 curl http://localhost:8000/ready
 
-# API документация
+# API documentation
 open http://localhost:8000/docs
 
-# Prometheus метрики
+# Prometheus metrics
 curl http://localhost:8000/metrics
 ```
 
 ---
 
-## ⚙️ Конфигурация
+## ⚙️ Configuration
 
-### Переменные окружения (.env):
+### Environment variables (.env):
 
-#### Обязательные:
+#### Required:
 
 ```env
 # Telegram
@@ -252,12 +250,12 @@ POSTGRES_PASSWORD=super_secure_password_here
 POSTGRES_DB=malterdb
 DB_HOST=db
 
-# Security (КРИТИЧНО!)
+# Security (CRITICAL!)
 JWT_SECRET=your-super-secret-jwt-key-min-32-chars
 ENCRYPTION_KEY=your-fernet-encryption-key-here
 ```
 
-#### Опциональные:
+#### Optional:
 
 ```env
 # Redis
@@ -266,7 +264,7 @@ REDIS_PORT=6379
 REDIS_DB=0
 CACHE_TTL_SECONDS=600
 
-# Payments (опционально)
+# Payments (optional)
 PAYMENT_PROVIDER_TOKEN="your_payment_token"
 
 # Logging
@@ -282,47 +280,47 @@ AI_THINKING_BUDGET=0
 MAX_IMAGE_SIZE_MB=10
 ```
 
-### Docker Compose конфигурация:
+### Docker Compose setup:
 
-Проект использует 5 сервисов:
+The project uses 5 services:
 
 1. **api** - FastAPI REST API (4 Gunicorn workers)
-2. **bot** - Telegram Bot (aiogram)
+2. **bot** - Telegram bot (aiogram)
 3. **db** - PostgreSQL 15.7
 4. **redis** - Redis 7.2
-5. **migration** - Alembic миграции (одноразовый)
+5. **migration** - Alembic migrations (runs once)
 
 ```bash
-# Просмотр логов конкретного сервиса
+# Logs of a specific service
 docker-compose logs -f api
 docker-compose logs -f bot
 
-# Перезапуск сервиса
+# Restart a service
 docker-compose restart api
 
-# Масштабирование API workers
+# Scale API workers
 docker-compose up -d --scale api=2
 
-# Остановка всех сервисов
+# Stop all services
 docker-compose down
 
-# Остановка с удалением volumes (ОПАСНО: удалит все данные!)
+# Stop and remove volumes (DANGER: deletes all data!)
 docker-compose down -v
 ```
 
 ---
 
-## 📡 Документация API
+## 📡 API documentation
 
 ### Authentication:
 
-Все эндпоинты требуют JWT токен в заголовке:
+All endpoints require a JWT token in the header:
 
 ```bash
 Authorization: Bearer <jwt_token>
 ```
 
-Получение токена:
+Getting a token:
 
 ```bash
 POST /auth
@@ -339,26 +337,26 @@ Content-Type: application/json
 }
 ```
 
-### Основные эндпоинты:
+### Main endpoints:
 
 #### Chat:
 
 ```bash
-# Отправка сообщения
+# Send a message
 POST /chat
 Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "message": "Привет!",
+  "message": "Hi!",
   "timestamp": "2025-10-05T12:00:00Z",
-  "image_data": null  # или base64 строка
+  "image_data": null  # or a base64 string
 }
 
 # Response:
 {
-  "response_text": "Привет! Как дела?",
-  "voice_message": null,  # или base64 audio
+  "response_text": "Hi! How are you?",
+  "voice_message": null,  # or base64 audio
   "image_base64": null
 }
 ```
@@ -366,40 +364,40 @@ Content-Type: application/json
 #### Profile:
 
 ```bash
-# Получение профиля
+# Get a profile
 GET /profile/{user_id}
 
-# Обновление профиля
+# Update a profile
 POST /profile
 {
   "user_id": 123,
   "data": {
-    "name": "Иван",
+    "name": "Ivan",
     "gender": "male"
   }
 }
 
-# Удаление профиля
+# Delete a profile
 DELETE /profile/{user_id}
 
-# Статус подписки
+# Subscription status
 GET /profile/status/{user_id}
 ```
 
-#### Admin Endpoints (требуют JWT + admin права):
+#### Admin endpoints (require JWT + admin rights):
 
 ```bash
-# Метрики БД
+# DB metrics
 GET /admin/db_metrics
 Authorization: Bearer <admin_token>
 
-# Статистика кэша
+# Cache statistics
 GET /admin/cache_stats
 
-# Статус scheduler
+# Scheduler status
 GET /admin/scheduler_status
 
-# Аналитика
+# Analytics
 GET /admin/analytics/overview
 GET /admin/analytics/users
 GET /admin/analytics/messages?days=7
@@ -413,7 +411,7 @@ GET /admin/analytics/tools?days=7
 
 ### Swagger UI:
 
-Полная интерактивная документация API доступна по адресу:
+Full interactive API documentation is available at:
 
 ```
 http://localhost:8000/docs
@@ -421,24 +419,24 @@ http://localhost:8000/docs
 
 ---
 
-## 🔐 Безопасность
+## 🔐 Security
 
-### Реализованные меры защиты:
+### Implemented protections:
 
-#### 1. Authentication & Authorization:
-- ✅ JWT токены с коротким TTL (1 час)
-- ✅ HMAC-SHA256 подпись токенов
-- ✅ Валидация силы JWT_SECRET (минимум 32 символа)
+#### 1. Authentication & authorization:
+- ✅ JWT tokens with a short TTL (1 hour)
+- ✅ HMAC-SHA256 token signatures
+- ✅ JWT_SECRET strength validation (at least 32 characters)
 - ✅ Bearer token scheme
 
-#### 2. Data Encryption:
-- ✅ Шифрование чувствительных данных (Fernet)
-- ✅ Хэширование паролей (bcrypt)
-- ✅ Безопасное хранение имен пользователей
+#### 2. Data encryption:
+- ✅ Encryption of sensitive data (Fernet)
+- ✅ Password hashing (bcrypt)
+- ✅ Secure storage of user names
 
-#### 3. Rate Limiting:
+#### 3. Rate limiting:
 ```python
-# Примеры лимитов:
+# Example limits:
 - /auth: 10/minute
 - /chat: 10/minute
 - /profile: 20/minute
@@ -446,124 +444,117 @@ http://localhost:8000/docs
 - /admin/cleanup_chat_history: 1/hour
 ```
 
-#### 4. Input Validation:
-- ✅ Pydantic schemas для всех входных данных
-- ✅ Sanitization (bleach) для предотвращения XSS
-- ✅ Валидация размера изображений (макс 10MB)
-- ✅ SQL Injection защита (SQLAlchemy ORM)
+#### 4. Input validation:
+- ✅ Pydantic schemas for all input data
+- ✅ Sanitization (bleach) to prevent XSS
+- ✅ Image size validation (max 10 MB)
+- ✅ SQL injection protection (SQLAlchemy ORM)
 
-#### 5. Infrastructure Security:
-- ✅ Docker изоляция сервисов
+#### 5. Infrastructure security:
+- ✅ Docker isolation of services
 - ✅ Health checks (liveness/readiness)
 - ✅ Graceful shutdown (SIGTERM handling)
-- ✅ Secrets в environment variables
+- ✅ Secrets in environment variables
 
-### Security Checklist для Production:
+### Production security checklist:
 
 ```bash
-# 1. Генерация безопасных ключей
+# 1. Generate secure keys
 openssl rand -hex 32  # JWT_SECRET
 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"  # ENCRYPTION_KEY
 
-# 2. Настройка HTTPS (через reverse proxy: nginx/traefik)
-# 3. Настройка firewall правил
-# 4. Ограничение доступа к /admin/* endpoints
-# 5. Настройка логирования и мониторинга
-# 6. Регулярные бэкапы БД
-# 7. Аудит зависимостей (pip-audit, safety)
+# 2. Set up HTTPS (through a reverse proxy: nginx/traefik)
+# 3. Set up firewall rules
+# 4. Restrict access to /admin/* endpoints
+# 5. Set up logging and monitoring
+# 6. Regular database backups
+# 7. Dependency audit (pip-audit, safety)
 ```
-
-Подробнее:
-- [SECURITY_FIXES.md](./SECURITY_FIXES.md)
-- [PRIVACY_AND_SECURITY_AUDIT.md](./PRIVACY_AND_SECURITY_AUDIT.md)
-- [APPLY_SECURITY_FIXES.md](./APPLY_SECURITY_FIXES.md)
 
 ---
 
-## 📈 Масштабируемость
+## 📈 Scalability
 
-### Текущая архитектура поддерживает:
+### The current architecture supports:
 
-#### 1. **Горизонтальное масштабирование API:**
+#### 1. **Horizontal API scaling:**
 ```bash
-# Увеличение числа API workers
+# Increase the number of API containers
 docker-compose up -d --scale api=4
 
-# Gunicorn уже использует 4 worker процесса
+# Gunicorn already uses 4 worker processes
 ```
 
-#### 2. **Connection Pooling:**
-- PostgreSQL: asyncpg с пулом соединений
-- Redis: Connection pool (max 50 connections)
+#### 2. **Connection pooling:**
+- PostgreSQL: asyncpg with a connection pool
+- Redis: connection pool (max 50 connections)
 
-#### 3. **Caching Strategy:**
-- Redis для кэширования часто запрашиваемых данных
-- TTL: 600 секунд (настраивается)
-- Graceful degradation при недоступности Redis
+#### 3. **Caching strategy:**
+- Redis caching for frequently requested data
+- TTL: 600 seconds (configurable)
+- Graceful degradation when Redis is unavailable
 
-#### 4. **Circuit Breaker Pattern:**
+#### 4. **Circuit breaker pattern:**
 ```python
-# Gemini API Circuit Breaker:
-- Failure Threshold: 5 ошибок
-- Timeout: 60 секунд
-- Half-Open: 1 пробный запрос
+# Gemini API circuit breaker:
+- Failure threshold: 5 errors
+- Timeout: 60 seconds
+- Half-open: 1 trial request
 
-# Redis Circuit Breaker:
-- Failure Threshold: 3 ошибки
-- Timeout: 30 секунд
+# Redis circuit breaker:
+- Failure threshold: 3 errors
+- Timeout: 30 seconds
 ```
 
-#### 5. **Database Optimization:**
-- Индексы на ключевых полях (user_id, timestamp)
-- Автоматическая очистка старых данных (scheduler)
-- Мониторинг slow queries (>1s логируются)
+#### 5. **Database optimization:**
+- Indexes on key fields (user_id, timestamp)
+- Automatic cleanup of old data (scheduler)
+- Slow query monitoring (queries over 1 s are logged)
 
-#### 6. **Async Everywhere:**
-- Полностью асинхронная обработка (asyncio)
-- Non-blocking I/O операции
-- Конкурентная обработка запросов
+#### 6. **Async everywhere:**
+- Fully asynchronous processing (asyncio)
+- Non-blocking I/O
+- Concurrent request handling
 
-### Рекомендации для высоких нагрузок:
+### Recommendations for high load:
 
 ```bash
-# 1. Load Balancer (nginx/HAProxy)
-# 2. Read Replicas для PostgreSQL
-# 3. Redis Cluster для кэша
-# 4. CDN для статики
-# 5. Message Queue (RabbitMQ/Kafka) для фоновых задач
-# 6. Kubernetes для оркестрации
+# 1. Load balancer (nginx/HAProxy)
+# 2. Read replicas for PostgreSQL
+# 3. Redis Cluster for the cache
+# 4. CDN for static files
+# 5. Message queue (RabbitMQ/Kafka) for background jobs
+# 6. Kubernetes for orchestration
 ```
 
-Подробнее:
-- [SCALABILITY_IMPROVEMENTS.md](./SCALABILITY_IMPROVEMENTS.md)
-- [CHANGELOG_SCALABILITY.md](./CHANGELOG_SCALABILITY.md)
+More details: [CHANGELOG_SCALABILITY.md](./docs/CHANGELOG_SCALABILITY.md)
 
 ---
 
-## 📊 Мониторинг и аналитика
+## 📊 Monitoring and analytics
 
-### Prometheus Метрики:
+### Prometheus metrics:
 
-Эндпоинт `/metrics` экспонирует:
+The `/metrics` endpoint exposes:
 
 ```
-# Custom метрики:
-chat_requests_total - общее количество чат запросов
-chat_requests_duration_seconds - время обработки запросов
-ai_response_duration_seconds - время генерации AI ответов
-tts_generation_duration_seconds - время генерации голоса
-voice_messages_generated_total - количество голосовых сообщений
+# Custom metrics:
+chat_requests_total - total number of chat requests
+chat_requests_duration_seconds - request processing time
+ai_response_duration_seconds - AI response generation time
+tts_generation_duration_seconds - voice generation time
+voice_messages_generated_total - number of voice messages
 
-# Стандартные HTTP метрики (starlette-prometheus):
+# Standard HTTP metrics (starlette-prometheus):
 http_requests_total
 http_request_duration_seconds
 http_requests_in_progress
 ```
 
-### DB Monitoring:
+### DB monitoring:
 
 ```bash
-# Эндпоинт метрик БД
+# DB metrics endpoint
 GET /admin/db_metrics
 
 # Response:
@@ -582,17 +573,17 @@ GET /admin/db_metrics
 }
 ```
 
-### Scheduler Tasks:
+### Scheduler tasks:
 
-Автоматические фоновые задачи (APScheduler):
+Automatic background jobs (APScheduler):
 
-1. **Очистка старых сообщений** - ежедневно в 3:00 UTC
-2. **Проверка подписок** - каждый час
-3. **Метрики кэша** - каждые 5 минут
-4. **Прогрев кэша** - при старте
+1. **Old message cleanup** - daily at 3:00 UTC
+2. **Subscription checks** - every hour
+3. **Cache metrics** - every 5 minutes
+4. **Cache warm-up** - at startup
 
 ```bash
-# Статус scheduler
+# Scheduler status
 GET /admin/scheduler_status
 
 # Response:
@@ -608,79 +599,79 @@ GET /admin/scheduler_status
 }
 ```
 
-### Analytics Dashboard:
+### Analytics dashboard:
 
-Полный набор аналитических эндпоинтов:
+A full set of analytics endpoints:
 
-- **Overview** - общая статистика (DAU, MAU, премиум)
-- **Users** - распределение по уровням и подпискам
-- **Messages** - паттерны использования
+- **Overview** - overall statistics (DAU, MAU, premium)
+- **Users** - distribution by level and subscription
+- **Messages** - usage patterns
 - **Revenue** - MRR, ARR, churn rate
-- **Features** - использование функций
+- **Features** - feature usage
 - **Cohort** - retention analysis
-- **Funnel** - конверсия между уровнями
-- **Activity** - паттерны по времени
-- **Tools** - использование AI tools
+- **Funnel** - conversion between levels
+- **Activity** - patterns over time
+- **Tools** - AI tool usage
 
-Подробнее: [ANALYTICS_GUIDE.md](./ANALYTICS_GUIDE.md)
+More details: [ANALYTICS_GUIDE.md](./docs/ANALYTICS_GUIDE.md)
 
 ---
 
-## 💻 Разработка
+## 💻 Development
 
-### Локальная разработка:
+### Local development:
 
 ```bash
-# 1. Создание виртуального окружения
+# 1. Create a virtual environment
 python -m venv .venv
 source .venv/bin/activate  # Linux/Mac
 .venv\Scripts\activate     # Windows
 
-# 2. Установка зависимостей
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Запуск PostgreSQL и Redis локально
+# 3. Start PostgreSQL and Redis locally
 docker-compose up db redis -d
 
-# 4. Применение миграций
+# 4. Apply migrations
 alembic upgrade head
 
-# 5. Запуск API локально
+# 5. Run the API locally
 uvicorn main:app --reload --port 8000
 
-# 6. Запуск бота локально (в другом терминале)
+# 6. Run the bot locally (in another terminal)
 python -m bot
 ```
 
-### Создание новой миграции:
+### Creating a new migration:
 
 ```bash
-# 1. Внесите изменения в server/models.py
+# 1. Change server/models.py
 
-# 2. Создайте миграцию
+# 2. Create the migration
 alembic revision --autogenerate -m "Add new column"
 
-# 3. Просмотрите созданную миграцию
+# 3. Review the generated migration
 cat alembic/versions/<hash>_add_new_column.py
 
-# 4. Примените миграцию
+# 4. Apply the migration
 alembic upgrade head
 
-# 5. Откат миграции (если нужно)
+# 5. Roll back the migration (if needed)
 alembic downgrade -1
 ```
 
-### Структура проекта:
+### Project structure:
 
 ```
 Malter/
 ├── alembic/                # Database migrations
 │   └── versions/
-├── bot/                    # Telegram Bot
+├── bot/                    # Telegram bot
 │   ├── handlers/           # Message handlers
 │   ├── services/           # Business logic
 │   └── utils/              # Bot utilities
-├── server/                 # FastAPI Application
+├── server/                 # FastAPI application
 │   ├── ai.py               # Gemini integration
 │   ├── database.py         # Database operations
 │   ├── models.py           # SQLAlchemy models
@@ -688,7 +679,7 @@ Malter/
 │   ├── analytics.py        # Analytics queries
 │   ├── scheduler.py        # Background tasks
 │   ├── tts.py              # Text-to-speech
-│   └── relationship_config.py  # Levels config
+│   └── relationship_config.py  # Level configuration
 ├── utils/                  # Shared utilities
 │   ├── cache.py            # Redis caching
 │   ├── circuit_breaker.py  # Circuit breaker
@@ -696,33 +687,18 @@ Malter/
 │   └── encryption.py       # Data encryption
 ├── prompts/                # AI prompts
 ├── scripts/                # Utility scripts
-├── main.py                 # FastAPI app entry
+├── docs/                   # Guides
+├── main.py                 # FastAPI app entry point
 ├── config.py               # Configuration
 ├── docker-compose.yml      # Docker orchestration
 ├── requirements.txt        # Python dependencies
 └── .env.example            # Environment template
 ```
 
-### Тестирование:
+### Code style:
 
 ```bash
-# Запуск всех тестов
-pytest
-
-# С покрытием
-pytest --cov=server --cov=bot --cov=utils
-
-# Только unit тесты
-pytest tests/unit/
-
-# Только integration тесты
-pytest tests/integration/
-```
-
-### Code Style:
-
-```bash
-# Форматирование
+# Formatting
 black .
 
 # Linting
@@ -734,51 +710,51 @@ mypy server/ bot/ utils/
 
 ---
 
-## 🐛 Устранение неполадок
+## 🐛 Troubleshooting
 
-### Частые проблемы:
+### Common problems:
 
-#### 1. **Ошибка миграции: "Encryption module not available"**
+#### 1. **Migration error: "Encryption module not available"**
 
 ```bash
-# Проблема: контейнер миграций не видит модуль utils
-# Решение: проверьте PYTHONPATH в Dockerfile.migration
+# Problem: the migration container cannot see the utils module
+# Fix: check PYTHONPATH in Dockerfile.migration
 
-# Временное решение:
+# Workaround:
 docker-compose exec migration python -c "import sys; print(sys.path)"
 ```
 
 #### 2. **Redis connection refused**
 
 ```bash
-# Проверка статуса Redis
+# Check Redis status
 docker-compose ps redis
 docker-compose logs redis
 
-# Перезапуск Redis
+# Restart Redis
 docker-compose restart redis
 
-# Проверка доступности
+# Check that it is reachable
 docker-compose exec api ping redis
 ```
 
 #### 3. **JWT validation failed**
 
 ```bash
-# Проверьте JWT_SECRET в .env
-# Убедитесь, что длина >= 32 символов
+# Check JWT_SECRET in .env
+# Make sure it is at least 32 characters long
 
-# Генерация нового ключа:
+# Generate a new key:
 openssl rand -hex 32
 ```
 
 #### 4. **Gemini API errors**
 
 ```bash
-# Проверка Circuit Breaker статуса
+# Check the circuit breaker status
 curl http://localhost:8000/ready
 
-# Response покажет состояние:
+# The response shows the state:
 {
   "gemini": {
     "status": "healthy",
@@ -789,63 +765,63 @@ curl http://localhost:8000/ready
   }
 }
 
-# Если "state": "OPEN" - подождите 60 секунд для автовосстановления
+# If "state" is "OPEN", wait 60 seconds for automatic recovery
 ```
 
 #### 5. **Slow database queries**
 
 ```bash
-# Проверка метрик
+# Check the metrics
 curl http://localhost:8000/admin/db_metrics
 
-# Если много slow queries:
-# 1. Проверьте индексы
-# 2. Запустите очистку старых данных
+# If there are many slow queries:
+# 1. Check the indexes
+# 2. Run the cleanup of old data
 POST http://localhost:8000/admin/cleanup_chat_history
 ```
 
-#### 6. **Bot не отвечает**
+#### 6. **The bot does not respond**
 
 ```bash
-# 1. Проверка логов бота
+# 1. Check the bot logs
 docker-compose logs -f bot
 
-# 2. Проверка статуса API
+# 2. Check the API status
 curl http://localhost:8000/health
 
-# 3. Проверка токена
+# 3. Check the token
 echo $TELEGRAM_BOT_TOKEN
 
-# 4. Перезапуск бота
+# 4. Restart the bot
 docker-compose restart bot
 ```
 
-### Логи и дебаг:
+### Logs and debugging:
 
 ```bash
-# Просмотр всех логов
+# All logs
 docker-compose logs -f
 
-# Только ошибки
+# Errors only
 docker-compose logs --tail=100 | grep ERROR
 
-# Фильтр по сервису
+# Filter by service
 docker-compose logs -f api bot
 
-# Сохранение логов в файл
+# Save logs to a file
 docker-compose logs > logs_$(date +%Y%m%d_%H%M%S).txt
 ```
 
-### Performance Profiling:
+### Performance profiling:
 
 ```bash
-# Мониторинг ресурсов
+# Resource monitoring
 docker stats
 
-# Метрики API
+# API metrics
 curl http://localhost:8000/metrics | grep http_request_duration
 
-# DB метрики
+# DB metrics
 curl http://localhost:8000/admin/db_metrics
 
 # Cache stats
@@ -854,72 +830,40 @@ curl http://localhost:8000/admin/cache_stats
 
 ---
 
-## 📚 Дополнительная документация
+## 📚 More documentation
 
-### Руководства:
-
-- [SECURITY_FIXES.md](./SECURITY_FIXES.md) - исправления безопасности
-- [SCALABILITY_IMPROVEMENTS.md](./SCALABILITY_IMPROVEMENTS.md) - улучшения масштабируемости
-- [ANALYTICS_GUIDE.md](./ANALYTICS_GUIDE.md) - руководство по аналитике
-- [BACKUP_STRATEGY.md](./BACKUP_STRATEGY.md) - стратегия резервного копирования
-- [PRIVACY_AND_SECURITY_AUDIT.md](./PRIVACY_AND_SECURITY_AUDIT.md) - аудит безопасности
-- [improvement_plan.md](./improvement_plan.md) - план улучшений
-
-### Changelogs:
-
-- [CHANGELOG_SCALABILITY.md](./CHANGELOG_SCALABILITY.md) - изменения масштабируемости
-- [SECURITY_IMPROVEMENTS_SUMMARY.md](./SECURITY_IMPROVEMENTS_SUMMARY.md) - сводка по безопасности
+- [ANALYTICS_GUIDE.md](./docs/ANALYTICS_GUIDE.md) - analytics guide
+- [BACKUP_STRATEGY.md](./docs/BACKUP_STRATEGY.md) - backup strategy
+- [EMOTIONAL_MEMORY.md](./docs/EMOTIONAL_MEMORY.md) - emotional memory
+- [PROACTIVE_MESSAGES.md](./docs/PROACTIVE_MESSAGES.md) - proactive messages
+- [CHANGELOG_SCALABILITY.md](./docs/CHANGELOG_SCALABILITY.md) - scalability changes
+- [DEPLOYMENT_UBUNTU_VDS.md](./DEPLOYMENT_UBUNTU_VDS.md) - deployment on an Ubuntu VDS
 
 ---
 
-## 🤝 Вклад в проект
-
-Мы приветствуем вклад в проект! Пожалуйста:
-
-1. Форкните репозиторий
-2. Создайте feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit изменения (`git commit -m 'Add some AmazingFeature'`)
-4. Push в branch (`git push origin feature/AmazingFeature`)
-5. Откройте Pull Request
-
-### Правила:
-
-- Следуйте PEP 8 стандартам
-- Добавляйте тесты для новых функций
-- Обновляйте документацию
-- Используйте conventional commits
-
----
-
-## 📄 Лицензия
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 👥 Авторы
+## 👥 Author
 
 - **Alex** - *Initial work*
 
 ---
 
-## 🙏 Благодарности
+## 🙏 Acknowledgments
 
-- [Google Gemini](https://ai.google.dev/) - AI модель
+- [Google Gemini](https://ai.google.dev/) - AI model
 - [FastAPI](https://fastapi.tiangolo.com/) - web framework
 - [aiogram](https://docs.aiogram.dev/) - Telegram bot framework
 - [SQLAlchemy](https://www.sqlalchemy.org/) - ORM
 
 ---
 
-## 📞 Контакты
+## 📞 Contacts
 
-Telegram Bot: [@AlterMaria_bot](https://t.me/AlterMaria_bot)
+Telegram bot: [@AlterMaria_bot](https://t.me/AlterMaria_bot)
 
-Project Link: [https://github.com/yourusername/evolveai](https://github.com/yourusername/evolveai)
+Project link: [https://github.com/AlexandrLm/Malter](https://github.com/AlexandrLm/Malter)
 
 ---
 
 <div align="center">
-  <strong>Сделано с ❤️ используя Python и Google Gemini AI</strong>
+  <strong>Made with ❤️ using Python and Google Gemini AI</strong>
 </div>
